@@ -59,6 +59,8 @@ const CONFIG = {
       o: 'Kierowca może prowadzić do 9 h dziennie i robi 45 min przerwy po 4,5 h jazdy. Przy dłuższych trasach potrzebny jest drugi kierowca lub nocleg – uwzględniamy to w ofercie.' },
     { k: ['wc', 'toalet', 'wifi', 'wi-fi', 'klimatyz', 'usb', 'wyposaż', 'bagaż', 'dvd', 'telewiz'],
       o: 'Wszystkie pojazdy mają klimatyzację i pasy. Toaletę, WiFi, USB i audio-video ma część autokarów. Napisz w zapytaniu, czego potrzebujesz, a potwierdzimy to w ofercie.' },
+    { k: ['euro 6', 'euro6', 'euro vi', 'spalin', 'emisj', 'ekolog'],
+      o: 'Tak, nasze autokary spełniają normę spalin EURO 6. Jeśli jedziecie do miasta ze strefą czystego transportu, napisz to w zapytaniu.' },
     { k: ['jaki pojazd', 'jaki autokar', 'jakim autokar', 'zdjęci', 'scania', 'mercedes', 'tourismo', 'irizar', 'marka', 'partner', 'podwykonaw', 'flota', 'bus 9', 'minibus'],
       o: 'Jeździmy własnymi autokarami (m.in. Scania Irizar i6s, Mercedes-Benz Tourismo) i pojazdami zaufanych przewoźników w tym samym standardzie – podstawimy bus, midi albo kilka autokarów naraz. W ofercie podajemy klasę i wyposażenie pojazdu, a na życzenie zdjęcia. <a href="#nasze-autokary" data-close-chat>Zobacz nasze autokary</a>.' },
     { k: ['zagranic', 'za granic', 'niemc', 'niemie', 'holand', 'holend', 'niderland', 'czech', 'austri', 'włoch', 'europ', 'chorwac', 'bałkan', 'czarnog', 'adriaty', 'słowac', 'węgr', 'francj', 'hiszpan'],
