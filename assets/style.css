@@ -98,12 +98,11 @@ img { height: auto; }
 a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 a:hover { color: var(--red-txt); }
 strong, b { font-weight: 600; }
-h1, h2, h3, h4 { margin: 0 0 .5em; color: var(--ink); text-wrap: balance; }
+h1, h2, h3 { margin: 0 0 .5em; color: var(--ink); text-wrap: balance; }
 h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.005em; }
 h1 { font-size: clamp(2.875rem, 1.2rem + 5vw, 5.75rem); line-height: .95; }
 h2 { font-size: clamp(2rem, 1.35rem + 2.1vw, 3rem); line-height: 1.04; }
 h3 { font-size: 1.3125rem; line-height: 1.25; font-weight: 600; }
-h4 { font-size: 1rem; font-weight: 600; }
 p { margin: 0 0 1em; }
 ul, ol { margin: 0; padding: 0; }
 ::selection { background: var(--ink); color: var(--panel); }
@@ -293,7 +292,7 @@ section { padding: 112px 0; }
 .steps-card .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 /* ---------- Pola formularzy ---------- */
 .field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
-.field label, .lbl { font-weight: 500; font-size: 1rem; }
+.field label { font-weight: 500; font-size: 1rem; }
 .hint { font-size: .9375rem; color: var(--txt-2); }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -423,7 +422,7 @@ a.tile:hover strong { color: var(--red-txt); text-decoration: underline; }
 /* ---------- Stopka ---------- */
 .footer { background: var(--ink-3); color: var(--on-dark-2); padding: 72px 0 28px; font-size: 1rem; --focus: var(--gold); }
 .footer .wrap { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; }
-.footer h4 { color: var(--on-dark); font: 600 1.25rem/1.2 var(--display); margin-bottom: 14px; }
+.footer h3 { color: var(--on-dark); font: 600 1.25rem/1.2 var(--display); margin-bottom: 14px; }
 .footer ul { list-style: none; display: grid; gap: 8px; }
 .footer a { color: var(--on-dark-2); text-decoration: none; }
 .footer a:hover { color: var(--on-dark); text-decoration: underline; text-decoration-color: var(--gold); }
@@ -463,8 +462,9 @@ main > section:not([class]) { background: var(--panel); }
 .chat-fab { position: fixed; right: 20px; bottom: 20px; z-index: 45; width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--navy); color: var(--on-dark); cursor: pointer; box-shadow: var(--shadow); display: grid; place-items: center; }
 .chat-fab svg { width: 24px; height: 24px; }
 .chat-fab:hover { background: var(--ink-2); }
-.chat { position: fixed; right: 20px; bottom: 90px; z-index: 50; width: min(380px, calc(100vw - 24px)); height: min(560px, calc(100vh - 130px)); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: 0 30px 60px -24px rgba(22,34,74,.45); display: none; flex-direction: column; overflow: hidden; }
+.chat { position: fixed; right: 20px; bottom: 90px; z-index: 50; width: min(380px, calc(100vw - 24px)); height: min(560px, calc(100vh - 130px)); height: min(560px, calc(100dvh - 130px)); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: 0 30px 60px -24px rgba(22,34,74,.45); display: none; flex-direction: column; overflow: hidden; }
 .chat.open { display: flex; }
+.chat:focus { outline: none; }
 .chat-head { display: flex; gap: 10px; align-items: center; background: var(--navy); color: var(--on-dark); padding: 12px 14px; }
 .chat-head .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--red); color: var(--on-dark); display: grid; place-items: center; flex: none; }
 .chat-head .avatar svg { width: 22px; height: 22px; }
@@ -556,7 +556,7 @@ main > section:not([class]) { background: var(--panel); }
   .hero-form > p:not(.quick-note) { display: none; }
   .services, .tiles, .row-3, .links { grid-template-columns: 1fr; }
   .own-pair div, .factors div { grid-template-columns: 1fr; }
-  .form-card .row { grid-template-columns: 1fr; }
+  .form-card .row { grid-template-columns: 1fr; gap: 0; } /* odstęp dają same pola (.field) */
   .form-card .row-3 { grid-template-columns: 1fr 1fr; }
   .form-card .row-3 .field:first-child { grid-column: 1 / -1; }
   .form-card .row-3 input { padding-inline: 10px; }
@@ -583,19 +583,24 @@ main > section:not([class]) { background: var(--panel); }
   .mobile-bar .primary { flex-direction: row; gap: 10px; background: var(--red); font: 600 1.125rem var(--text); }
   .mobile-bar .wa svg { color: #5fe08f; }
   .chat-fab { bottom: 74px; right: 12px; width: 50px; height: 50px; }
-  .chat { bottom: 70px; right: 12px; height: calc(100vh - 146px); }
+  .chat { bottom: 70px; right: 12px; height: calc(100vh - 146px); height: calc(100dvh - 146px); } /* dvh: na iPhonie 100vh sięga pod pasek adresu */
+  .in-form .chat-fab { visibility: hidden; } /* przy wypełnianiu formularza dymek zasłaniałby pola (klasę daje app.js) */
+  .footer li a, .legal-links a { display: inline-block; padding: 6px 0; } /* wygodne pole dotyku */
+  .footer ul { gap: 2px; }
   .cookies { left: 8px; right: 8px; bottom: 68px; width: auto; padding: 12px 14px; }
   .cookies .actions { margin-top: 8px; }
 }
-@media (max-width: 385px) {
+@media (max-width: 405px) { /* 360–402 px: większość telefonów */
   .logo { gap: 9px; }
   .logo-mark { width: 90px; height: 33px; }
   .logo > span { font-size: 1.375rem; }
-  .nav-toggle { padding: 0 9px; gap: 6px; }
+  .nav-toggle { padding: 0 8px; gap: 5px; }
   .header .wrap { gap: 8px; }
   .logo { gap: 7px; }
 }
-@media (max-width: 345px) { .nav-word { display: none; } }
+@media (max-width: 357px) { .nav-word { display: none; } }
+/* Zmiana jasny/ciemny: wszystkie kolory przełączają się naraz (klasę daje na moment wspolne.js) */
+.no-trans, .no-trans *, .no-trans *::before, .no-trans *::after { transition: none !important; }
 /* ---------- Ruch ----------
    Zasada: ruch odpowiada na działanie osoby (najechanie, dotknięcie, otwarcie) i trwa ułamek sekundy.
    Bez działania ruszają się tylko trzy rzeczy, każda raz: słuchawka na przycisku „Zadzwoń”,

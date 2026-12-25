@@ -15,8 +15,10 @@
   <meta property="og:description" content="Nie mieścicie się w taksówce? Mario zabierze wszystkich. Busy i autokary 9–63 miejsca z kierowcą, tel. 531 270 001.">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>try{if(localStorage.getItem('ma_motyw')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+  <link rel="preload" href="assets/fonts/barlow-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-600-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 
   <script type="application/ld+json">
@@ -56,12 +58,12 @@
       "@type": "OfferCatalog",
       "name": "Przewozy autokarowe",
       "itemListElement": [
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Transfery lotniskowe Katowice-Pyrzowice i Kraków-Balice", "url": "https://marioautokary.pl/transfery-lotniskowe.html"}},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Przewóz pracowników do pracy za granicę", "url": "https://marioautokary.pl/przewoz-pracownikow-za-granice.html"}},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bus i autokar na wesele, event i imprezę", "url": "https://marioautokary.pl/autokar-na-wesele-i-impreze.html"}},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Autokar na wycieczkę szkolną", "url": "https://marioautokary.pl/wycieczki-szkolne-autokarem.html"}},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Transport na wyjazdy firmowe i dowozy pracownicze", "url": "https://marioautokary.pl/wyjazdy-firmowe.html"}},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Przewozy autokarowe po Europie", "url": "https://marioautokary.pl/przewozy-miedzynarodowe.html"}}
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Transfery lotniskowe Katowice-Pyrzowice i Kraków-Balice", "url": "https://marioautokary.pl/transfery-lotniskowe"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Przewóz pracowników do pracy za granicę", "url": "https://marioautokary.pl/przewoz-pracownikow-za-granice"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bus i autokar na wesele, event i imprezę", "url": "https://marioautokary.pl/autokar-na-wesele-i-impreze"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Autokar na wycieczkę szkolną", "url": "https://marioautokary.pl/wycieczki-szkolne-autokarem"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Transport na wyjazdy firmowe i dowozy pracownicze", "url": "https://marioautokary.pl/wyjazdy-firmowe"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Przewozy autokarowe po Europie", "url": "https://marioautokary.pl/przewozy-miedzynarodowe"}}
       ]
     }
   }
@@ -167,8 +169,8 @@
       <a href="#uslugi">Usługi</a>
       <a href="#flota">Flota</a>
       <a href="#wycena">Wycena</a>
-      <a href="wycieczki-szkolne-autokarem.html">Dla szkół</a>
-      <a href="wyjazdy-firmowe.html">Dla firm</a>
+      <a href="wycieczki-szkolne-autokarem">Dla szkół</a>
+      <a href="wyjazdy-firmowe">Dla firm</a>
       <a href="#kontakt">Kontakt</a>
       <a class="btn cta-mobile" href="#zapytanie">Wyślij zapytanie</a>
     </nav>
@@ -198,7 +200,7 @@
     </div>
 
     <figure class="hero-photo">
-      <img src="img/tlo-gory.jpg" width="1536" height="960" fetchpriority="high" alt="Autokar Scania Irizar i6s firmy Mario Autokary na górskiej trasie">
+      <img src="img/tlo-gory.jpg" srcset="img/tlo-gory-800.jpg 800w, img/tlo-gory-1152.jpg 1152w, img/tlo-gory.jpg 1536w" sizes="(max-width: 960px) calc(100vw - 32px), 600px" width="1536" height="960" fetchpriority="high" alt="Autokar Scania Irizar i6s firmy Mario Autokary na górskiej trasie">
       <figcaption>Scania Irizar i6s – nasz autokar z normą EURO 6</figcaption>
     </figure>
   </div>
@@ -233,17 +235,17 @@
     <ul class="services">
       <li class="svc">
         <svg class="svc-ico" aria-hidden="true"><use href="#i-school"/></svg>
-        <h3><a href="wycieczki-szkolne-autokarem.html">Wycieczki szkolne</a></h3>
+        <h3><a href="wycieczki-szkolne-autokarem">Wycieczki szkolne</a></h3>
         <p>Kraków, Energylandia, góry.</p>
       </li>
       <li class="svc">
         <svg class="svc-ico" aria-hidden="true"><use href="#i-brief"/></svg>
-        <h3><a href="wyjazdy-firmowe.html">Wyjazdy firmowe i dowozy</a></h3>
+        <h3><a href="wyjazdy-firmowe">Wyjazdy firmowe i dowozy</a></h3>
         <p>Integracje i dowóz na zmiany.</p>
       </li>
       <li class="svc">
         <svg class="svc-ico" aria-hidden="true"><use href="#i-route"/></svg>
-        <h3><a href="przewozy-miedzynarodowe.html">Wycieczki po Europie</a></h3>
+        <h3><a href="przewozy-miedzynarodowe">Wycieczki po Europie</a></h3>
         <p>Praga, Wiedeń, Chorwacja.</p>
       </li>
       <li class="svc">
@@ -253,22 +255,22 @@
       </li>
       <li class="svc">
         <svg class="svc-ico" aria-hidden="true"><use href="#i-ticket"/></svg>
-        <h3><a href="autokar-na-wesele-i-impreze.html#eventy">Eventy i imprezy</a></h3>
+        <h3><a href="autokar-na-wesele-i-impreze#eventy">Eventy i imprezy</a></h3>
         <p>Koncerty, mecze, urodziny.</p>
       </li>
       <li class="svc">
         <svg class="svc-ico" aria-hidden="true"><use href="#i-heart"/></svg>
-        <h3><a href="autokar-na-wesele-i-impreze.html">Śluby i wesela</a></h3>
+        <h3><a href="autokar-na-wesele-i-impreze">Śluby i wesela</a></h3>
         <p>Na ślub, na salę i do domu.</p>
       </li>
       <li class="svc">
         <svg class="svc-ico" aria-hidden="true"><use href="#i-plane"/></svg>
-        <h3><a href="transfery-lotniskowe.html">Na lotnisko i z lotniska</a></h3>
+        <h3><a href="transfery-lotniskowe">Na lotnisko i z lotniska</a></h3>
         <p>Pyrzowice i Balice.</p>
       </li>
       <li class="svc">
         <svg class="svc-ico" aria-hidden="true"><use href="#i-helmet"/></svg>
-        <h3><a href="przewoz-pracownikow-za-granice.html">Do pracy za granicę</a></h3>
+        <h3><a href="przewoz-pracownikow-za-granice">Do pracy za granicę</a></h3>
         <p>Niemcy i Holandia, dla firm.</p>
       </li>
     </ul>
@@ -332,7 +334,7 @@
     <p>Zawieziemy całą grupę pracowników na miejsce. Zabieramy ją z umówionych przystanków i dowozimy pod kwaterę lub zakład, a z&nbsp;powrotem możemy wziąć tych, którzy kończą kontrakt.</p>
     <div class="hero-cta">
       <a class="btn" href="tel:+48531270001"><svg><use href="#i-phone"/></svg>531 270 001</a>
-      <a class="btn btn-ghost" href="przewoz-pracownikow-za-granice.html">Przewóz pracowników</a>
+      <a class="btn btn-ghost" href="przewoz-pracownikow-za-granice">Przewóz pracowników</a>
     </div>
   </div>
 </section>
@@ -416,7 +418,7 @@
   <div class="wrap area">
     <h2>Skąd i dokąd jeździmy</h2>
     <div>
-      <p>Bazę mamy w Bełku, więc najszybciej podstawiamy pojazdy w <a href="wynajem-autokaru-rybnik.html">Rybniku</a>, Czerwionce-Leszczynach, <a href="wynajem-autokaru-zory.html">Żorach</a>, <a href="wynajem-autokaru-gliwice.html">Gliwicach</a>, Knurowie, Mikołowie, Orzeszu, Katowicach, Tychach i Zabrzu. Dalej jedziemy po całej Polsce i <a href="przewozy-miedzynarodowe.html">po Europie</a>.</p>
+      <p>Bazę mamy w Bełku, więc najszybciej podstawiamy pojazdy w <a href="wynajem-autokaru-rybnik">Rybniku</a>, Czerwionce-Leszczynach, <a href="wynajem-autokaru-zory">Żorach</a>, <a href="wynajem-autokaru-gliwice">Gliwicach</a>, Knurowie, Mikołowie, Orzeszu, Katowicach, Tychach i Zabrzu. Dalej jedziemy po całej Polsce i <a href="przewozy-miedzynarodowe">po Europie</a>.</p>
       <details class="more-list">
         <summary>Popularne kierunki i odległości</summary>
         <ul class="dest" id="destChips"></ul>
@@ -441,7 +443,7 @@
       <details><summary>Ile godzin dziennie może prowadzić kierowca?</summary><div><p>Zgodnie z przepisami UE kierowca może prowadzić do 9 godzin dziennie (dwa razy w tygodniu do 10 h) i musi robić 45 minut przerwy po 4,5 h jazdy. Przy dłuższych trasach potrzebny jest drugi kierowca lub nocleg po drodze.</p></div></details>
       <details><summary>Jak wyposażone są pojazdy?</summary><div><p>Wszystkie mają klimatyzację i fotele z pasami. Toaletę, WiFi, gniazda USB i system audio-video ma część autokarów – napisz, czego potrzebujesz, a potwierdzimy to w ofercie.</p></div></details>
       <details><summary>Czy pojedzie autokar ze zdjęć?</summary><div><p>Często tak – na zdjęciach są autokary, którymi wozimy grupy na co dzień. Przy dużych wyjazdach, w szczycie sezonu albo gdy potrzebny jest bus lub kilka pojazdów naraz, podstawiamy też autokary zaufanych przewoźników w tym samym standardzie. W ofercie zawsze podajemy klasę pojazdu, liczbę miejsc i wyposażenie.</p></div></details>
-      <details><summary>Czy jeździcie za granicę?</summary><div><p>Tak – do Czech, Słowacji, Austrii, Niemiec, Holandii, Węgier, Włoch, Francji, Hiszpanii, a także do Chorwacji i Czarnogóry na Bałkanach oraz innych krajów Europy. Więcej o <a href="przewozy-miedzynarodowe.html">przewozach międzynarodowych</a>.</p></div></details>
+      <details><summary>Czy jeździcie za granicę?</summary><div><p>Tak – do Czech, Słowacji, Austrii, Niemiec, Holandii, Węgier, Włoch, Francji, Hiszpanii, a także do Chorwacji i Czarnogóry na Bałkanach oraz innych krajów Europy. Więcej o <a href="przewozy-miedzynarodowe">przewozach międzynarodowych</a>.</p></div></details>
       <details><summary>Nie mogę się dodzwonić – co zrobić?</summary><div><p>Napisz na <a href="https://wa.me/48531270001" target="_blank" rel="noopener">WhatsApp</a>, wyślij <a href="#zapytanie">formularz</a> albo zapytaj na <a href="#" data-open-chat>czacie</a>. Wiadomość nie zginie, nawet gdy kierowcy są w trasie.</p></div></details>
     </div>
   </div>
@@ -537,7 +539,7 @@
             <select id="fSource" name="zrodlo"><option value="">wybierz (opcjonalnie)</option><option value="Google – wyszukiwarka">Google</option><option>Mapy Google</option><option>Facebook</option><option value="Napis na autokarze">Z napisu na autokarze</option><option>Polecenie</option><option value="Jechałem/am już z Wami">Już z Wami jechałem/am</option><option>Inne</option></select></div>
         </div>
         <input type="text" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-        <label class="check"><input type="checkbox" id="fConsent" required> <span>Zgadzam się na przetwarzanie moich danych w celu przygotowania oferty. Szczegóły w <a href="polityka-prywatnosci.html">polityce prywatności</a>. <span class="req">*</span></span></label>
+        <label class="check"><input type="checkbox" id="fConsent" required> <span>Zgadzam się na przetwarzanie moich danych w celu przygotowania oferty. Szczegóły w <a href="polityka-prywatnosci">polityce prywatności</a>. <span class="req">*</span></span></label>
       </fieldset>
       <div class="send-row">
         <button class="btn" type="submit" data-via="email"><svg><use href="#i-mail"/></svg>E-mailem</button>
@@ -587,26 +589,26 @@
       <p style="margin-top:18px">Nie mieścicie się w taksówce? Mario zabierze wszystkich.</p>
     </div>
     <div>
-      <h4>Usługi</h4>
+      <h3>Usługi</h3>
       <ul>
-        <li><a href="transfery-lotniskowe.html">Transfery na lotnisko</a></li>
-        <li><a href="przewoz-pracownikow-za-granice.html">Do pracy za granicę</a></li>
-        <li><a href="autokar-na-wesele-i-impreze.html">Wesela, eventy, imprezy</a></li>
-        <li><a href="wycieczki-szkolne-autokarem.html">Wycieczki szkolne</a></li>
-        <li><a href="wyjazdy-firmowe.html">Wyjazdy firmowe</a></li>
-        <li><a href="przewozy-miedzynarodowe.html">Przewozy po Europie</a></li>
+        <li><a href="transfery-lotniskowe">Transfery na lotnisko</a></li>
+        <li><a href="przewoz-pracownikow-za-granice">Do pracy za granicę</a></li>
+        <li><a href="autokar-na-wesele-i-impreze">Wesela, eventy, imprezy</a></li>
+        <li><a href="wycieczki-szkolne-autokarem">Wycieczki szkolne</a></li>
+        <li><a href="wyjazdy-firmowe">Wyjazdy firmowe</a></li>
+        <li><a href="przewozy-miedzynarodowe">Przewozy po Europie</a></li>
       </ul>
     </div>
     <div>
-      <h4>Obszar</h4>
+      <h3>Obszar</h3>
       <ul>
-        <li><a href="wynajem-autokaru-rybnik.html">Wynajem autokaru Rybnik</a></li>
-        <li><a href="wynajem-autokaru-gliwice.html">Wynajem autokaru Gliwice</a></li>
-        <li><a href="wynajem-autokaru-zory.html">Wynajem autokaru Żory</a></li>
+        <li><a href="wynajem-autokaru-rybnik">Wynajem autokaru Rybnik</a></li>
+        <li><a href="wynajem-autokaru-gliwice">Wynajem autokaru Gliwice</a></li>
+        <li><a href="wynajem-autokaru-zory">Wynajem autokaru Żory</a></li>
       </ul>
     </div>
     <div>
-      <h4>Kontakt</h4>
+      <h3>Kontakt</h3>
       <ul>
         <li><a href="tel:+48531270001">531 270 001</a></li>
         <li><a href="https://wa.me/48531270001" target="_blank" rel="noopener">WhatsApp</a></li>
@@ -616,7 +618,7 @@
     </div>
     <div class="legal">
       <span>© <span id="year">2026</span> Mario Autokary. Wszelkie prawa zastrzeżone.<br>Mariusz Kleczka Ośrodek Szkolenia Kierowców „MARIO” Transport Pasażerski i Lądowy, NIP&nbsp;6261422832, REGON&nbsp;240732065.<br>Mamy licencję na międzynarodowy przewóz osób.</span>
-      <span class="legal-links"><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="#" id="cookieSettings">Ustawienia cookies</a></span>
+      <span class="legal-links"><a href="polityka-prywatnosci">Polityka prywatności</a><a href="#" id="cookieSettings">Ustawienia cookies</a></span>
     </div>
   </div>
 </footer>
@@ -629,14 +631,14 @@
 </nav>
 
 <!-- Czat -->
-<button class="chat-fab" type="button" data-open-chat aria-label="Otwórz czat"><svg><use href="#i-chat"/></svg></button>
-<div class="chat" id="chat" role="dialog" aria-label="Czat z Mario Autokary">
+<button class="chat-fab" type="button" data-open-chat aria-label="Czat" aria-expanded="false" aria-controls="chat"><svg><use href="#i-chat"/></svg></button>
+<div class="chat" id="chat" role="dialog" tabindex="-1" aria-label="Czat z Mario Autokary">
   <div class="chat-head">
     <span class="avatar"><svg viewBox="0 0 24 24"><use href="#i-bus"/></svg></span>
     <div><strong>Asystent Mario Autokary</strong><small>Odpowiada od razu, łączy z biurem</small></div>
     <button type="button" id="chatClose" aria-label="Zamknij czat">×</button>
   </div>
-  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-body" id="chatBody" role="log" aria-live="polite"></div>
   <form class="chat-input" id="chatForm">
     <input id="chatText" placeholder="Napisz pytanie…" autocomplete="off" aria-label="Twoja wiadomość">
     <button type="submit" aria-label="Wyślij"><svg><use href="#i-send"/></svg></button>

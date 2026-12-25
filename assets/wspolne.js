@@ -19,6 +19,9 @@
     };
     btn.addEventListener('click', () => set(!nav.classList.contains('open')));
     nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+    // Zamyka się też klawiszem Esc i dotknięciem obok menu
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
+    document.addEventListener('click', e => { if (nav.classList.contains('open') && !e.target.closest('.header')) set(false); });
   }
 
   /* ---------- Suwak: jasny / ciemny wygląd ----------
@@ -34,9 +37,11 @@
     show(root.dataset.theme === 'dark');
     sw.addEventListener('click', () => {
       const dark = root.dataset.theme !== 'dark';
+      // Bez tego przyciski i linki zmieniałyby kolor z opóźnieniem i na chwilę znikał ich napis
+      const apply = () => { root.classList.add('no-trans'); show(dark); void root.offsetWidth; root.classList.remove('no-trans'); };
       /* łagodne przejście całej strony; starsze przeglądarki i „ogranicz ruch” przełączają od razu */
-      if (document.startViewTransition && matchMedia('(prefers-reduced-motion: no-preference)').matches) document.startViewTransition(() => show(dark));
-      else show(dark);
+      if (document.startViewTransition && matchMedia('(prefers-reduced-motion: no-preference)').matches) document.startViewTransition(apply);
+      else apply();
       try { localStorage.setItem('ma_motyw', dark ? 'dark' : 'light'); } catch (e) { /* wybór tylko do zamknięcia strony */ }
     });
   }
@@ -49,7 +54,10 @@
   window.track = (name, params) => { if (window.gtag) window.gtag('event', name, params || {}); };
 
   const loadGA = () => {
-    if (!GA_ID || window.gtag) return;
+    // Tylko na prawdziwej domenie: podgląd lokalny i adresy *.pages.dev nie psują statystyk
+    if (!GA_ID || !/(^|\.)marioautokary\.pl$/.test(location.hostname)) return;
+    window['ga-disable-' + GA_ID] = false;
+    if (window.gtag) return;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { dataLayer.push(arguments); };
     gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
@@ -65,12 +73,19 @@
     });
   };
 
+  // Cofnięcie zgody działa od razu: zatrzymuje pomiar i usuwa cookies Google Analytics (_ga…)
+  const stopGA = () => {
+    window['ga-disable-' + GA_ID] = true;
+    document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_ga/.test(n)).forEach(n =>
+      ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach(d => { document.cookie = n + '=; Max-Age=0; path=/' + d; }));
+  };
+
   /* ---------- Baner cookies ---------- */
   const bar = document.createElement('div');
   bar.className = 'cookies'; bar.id = 'cookies';
   bar.setAttribute('role', 'dialog'); bar.setAttribute('aria-label', 'Zgoda na cookies');
   // Baner jest niski, żeby na telefonie nie zasłaniał przycisku „Zadzwoń”
-  bar.innerHTML = '<p>Statystyki Google Analytics włączymy tylko za Twoją zgodą. <a href="polityka-prywatnosci.html">Więcej o cookies</a></p>' +
+  bar.innerHTML = '<p>Statystyki Google Analytics włączymy tylko za Twoją zgodą. <a href="polityka-prywatnosci">Więcej o cookies</a></p>' +
     // Oba przyciski tak samo widoczne – odmowa ma być równie łatwa jak zgoda (wytyczne EROD/UODO)
     '<div class="actions"><button class="btn btn-navy" type="button" data-ck="yes">Akceptuję</button>' +
     '<button class="btn btn-navy" type="button" data-ck="no">Tylko niezbędne</button></div>';
@@ -84,7 +99,7 @@
     const b = e.target.closest('[data-ck]'); if (!b) return;
     try { localStorage.setItem(KEY, b.dataset.ck); } catch (err) { /* brak zapisu – zapytamy ponownie */ }
     bar.classList.remove('show');
-    if (b.dataset.ck === 'yes') loadGA();
+    if (b.dataset.ck === 'yes') loadGA(); else stopGA();
   });
   document.addEventListener('click', e => {
     if (!e.target.closest('#cookieSettings')) return;

@@ -13,13 +13,16 @@
   <meta property="og:title" content="Przewozy autokarowe po Europie – Mario Autokary">
   <meta property="og:description" content="Wynajem autokaru z kierowcą za granicę: Czechy, Austria, Niemcy, Włochy, Chorwacja, Bałkany. Planujemy czas pracy kierowców i drugiego kierowcę. Wyjazd z Bełku k. Rybnika.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>try{if(localStorage.getItem('ma_motyw')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+  <link rel="preload" href="assets/fonts/barlow-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-600-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mario Autokary","item":"https://marioautokary.pl/"},{"@type":"ListItem","position":2,"name":"Przewozy międzynarodowe","item":"https://marioautokary.pl/przewozy-miedzynarodowe.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mario Autokary","item":"https://marioautokary.pl/"},{"@type":"ListItem","position":2,"name":"Przewozy międzynarodowe","item":"https://marioautokary.pl/przewozy-miedzynarodowe"}]}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Service","name":"Przewozy autokarowe po Europie","serviceType":"Międzynarodowy przewóz osób autokarem","url":"https://marioautokary.pl/przewozy-miedzynarodowe.html","provider":{"@type":"LocalBusiness","@id":"https://marioautokary.pl/#firma","name":"Mario Autokary","telephone":"+48531270001"},"areaServed":[{"@type":"Country","name":"Polska"},{"@type":"Place","name":"Europa"}]}
+  {"@context":"https://schema.org","@type":"Service","name":"Przewozy autokarowe po Europie","serviceType":"Międzynarodowy przewóz osób autokarem","url":"https://marioautokary.pl/przewozy-miedzynarodowe","provider":{"@type":"LocalBusiness","@id":"https://marioautokary.pl/#firma","name":"Mario Autokary","telephone":"+48531270001"},"areaServed":[{"@type":"Country","name":"Polska"},{"@type":"Place","name":"Europa"}]}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ilu kierowców potrzeba na wyjazd do Chorwacji?","acceptedAnswer":{"@type":"Answer","text":"Trasa z Bełku do Splitu to ok. 1100 km, czyli więcej niż jeden kierowca może przejechać w ciągu dnia pracy. Na taki przejazd jedzie dwóch kierowców albo planujemy nocleg po drodze."}},{"@type":"Question","name":"Czy w cenie są winiety i opłaty drogowe za granicą?","acceptedAnswer":{"@type":"Answer","text":"Nie – zależą od trasy, dlatego podajemy je osobno w ofercie. W cenie jest kierowca, paliwo i krajowy e-TOLL."}},{"@type":"Question","name":"Czy jeździcie poza Unię Europejską?","acceptedAnswer":{"@type":"Answer","text":"Tak, na przykład do Czarnogóry. Przy takich trasach planujemy dodatkowy czas na przejście graniczne, a organizator dba o ważne dokumenty podróży uczestników."}},{"@type":"Question","name":"Ile kosztuje wynajem autokaru za granicę?","acceptedAnswer":{"@type":"Answer","text":"Cena zależy od długości trasy, liczby dni, wielkości autokaru i krajów na trasie. Każdy wyjazd wyceniamy indywidualnie i bezpłatnie, a w ofercie podajemy też winiety i opłaty drogowe."}}]}
@@ -48,8 +51,8 @@
       <a href="index.html#uslugi">Usługi</a>
       <a href="index.html#flota">Flota</a>
       <a href="index.html#wycena">Wycena</a>
-      <a href="wycieczki-szkolne-autokarem.html">Dla szkół</a>
-      <a href="wyjazdy-firmowe.html">Dla firm</a>
+      <a href="wycieczki-szkolne-autokarem">Dla szkół</a>
+      <a href="wyjazdy-firmowe">Dla firm</a>
       <a href="index.html#kontakt">Kontakt</a>
       <a class="btn cta-mobile" href="index.html#zapytanie">Wyślij zapytanie</a>
     </nav>
@@ -73,7 +76,7 @@
           <a class="btn btn-ghost" href="index.html#zapytanie"><svg><use href="#i-send"/></svg>Formularz</a>
         </div>
       </div>
-      <img class="page-hero-img" src="img/tlo-gory.jpg" width="1536" height="960" fetchpriority="high" alt="Autokar Scania Irizar i6s firmy Mario Autokary na górskiej trasie">
+      <img class="page-hero-img" src="img/tlo-gory.jpg" srcset="img/tlo-gory-800.jpg 800w, img/tlo-gory-1152.jpg 1152w, img/tlo-gory.jpg 1536w" sizes="(max-width: 960px) calc(100vw - 32px), 600px" width="1536" height="960" fetchpriority="high" alt="Autokar Scania Irizar i6s firmy Mario Autokary na górskiej trasie">
     </div>
   </section>
   <section>
@@ -103,7 +106,7 @@
       <p>VAT 8% doliczamy od odcinka trasy w Polsce; część zagraniczną rozliczamy według przepisów kraju przejazdu.</p>
 
       <h2>Dla firm: przewóz pracowników do pracy</h2>
-      <p>Wozimy też grupy pracowników na zlecenie agencji i firm, które rekrutują w Polsce, na przykład do Niemiec i Holandii. Szczegóły są na stronie <a href="przewoz-pracownikow-za-granice.html">przewóz pracowników za granicę</a>.</p>
+      <p>Wozimy też grupy pracowników na zlecenie agencji i firm, które rekrutują w Polsce, na przykład do Niemiec i Holandii. Szczegóły są na stronie <a href="przewoz-pracownikow-za-granice">przewóz pracowników za granicę</a>.</p>
 
       <h2>Dla biur podróży i grup zorganizowanych</h2>
       <p>Jeździmy także dla biur podróży – na wycieczki objazdowe i wyjazdy wypoczynkowe. Prześlij program z godzinami przejazdów, a przygotujemy ofertę z planem zmian kierowców.</p>
@@ -125,14 +128,14 @@
       </div>
       <h2>Zobacz też</h2>
       <ul class="links">
-        <li><a href="przewoz-pracownikow-za-granice.html">Przewóz pracowników za granicę</a></li>
-        <li><a href="autokar-na-wesele-i-impreze.html">Bus i autokar na wesele i imprezę</a></li>
-        <li><a href="wycieczki-szkolne-autokarem.html">Autokar na wycieczkę szkolną</a></li>
-        <li><a href="wyjazdy-firmowe.html">Wyjazdy firmowe i dowozy</a></li>
-        <li><a href="transfery-lotniskowe.html">Transfery lotniskowe</a></li>
-        <li><a href="wynajem-autokaru-rybnik.html">Wynajem autokaru Rybnik</a></li>
-        <li><a href="wynajem-autokaru-gliwice.html">Wynajem autokaru Gliwice</a></li>
-        <li><a href="wynajem-autokaru-zory.html">Wynajem autokaru Żory</a></li>
+        <li><a href="przewoz-pracownikow-za-granice">Przewóz pracowników za granicę</a></li>
+        <li><a href="autokar-na-wesele-i-impreze">Bus i autokar na wesele i imprezę</a></li>
+        <li><a href="wycieczki-szkolne-autokarem">Autokar na wycieczkę szkolną</a></li>
+        <li><a href="wyjazdy-firmowe">Wyjazdy firmowe i dowozy</a></li>
+        <li><a href="transfery-lotniskowe">Transfery lotniskowe</a></li>
+        <li><a href="wynajem-autokaru-rybnik">Wynajem autokaru Rybnik</a></li>
+        <li><a href="wynajem-autokaru-gliwice">Wynajem autokaru Gliwice</a></li>
+        <li><a href="wynajem-autokaru-zory">Wynajem autokaru Żory</a></li>
       </ul>
     </div>
   </section>
@@ -143,26 +146,26 @@
       <p style="margin-top:18px">Nie mieścicie się w taksówce? Mario zabierze wszystkich.</p>
     </div>
     <div>
-      <h4>Usługi</h4>
+      <h3>Usługi</h3>
       <ul>
-        <li><a href="transfery-lotniskowe.html">Transfery na lotnisko</a></li>
-        <li><a href="przewoz-pracownikow-za-granice.html">Do pracy za granicę</a></li>
-        <li><a href="autokar-na-wesele-i-impreze.html">Wesela, eventy, imprezy</a></li>
-        <li><a href="wycieczki-szkolne-autokarem.html">Wycieczki szkolne</a></li>
-        <li><a href="wyjazdy-firmowe.html">Wyjazdy firmowe</a></li>
-        <li><a href="przewozy-miedzynarodowe.html">Przewozy po Europie</a></li>
+        <li><a href="transfery-lotniskowe">Transfery na lotnisko</a></li>
+        <li><a href="przewoz-pracownikow-za-granice">Do pracy za granicę</a></li>
+        <li><a href="autokar-na-wesele-i-impreze">Wesela, eventy, imprezy</a></li>
+        <li><a href="wycieczki-szkolne-autokarem">Wycieczki szkolne</a></li>
+        <li><a href="wyjazdy-firmowe">Wyjazdy firmowe</a></li>
+        <li><a href="przewozy-miedzynarodowe">Przewozy po Europie</a></li>
       </ul>
     </div>
     <div>
-      <h4>Obszar</h4>
+      <h3>Obszar</h3>
       <ul>
-        <li><a href="wynajem-autokaru-rybnik.html">Wynajem autokaru Rybnik</a></li>
-        <li><a href="wynajem-autokaru-gliwice.html">Wynajem autokaru Gliwice</a></li>
-        <li><a href="wynajem-autokaru-zory.html">Wynajem autokaru Żory</a></li>
+        <li><a href="wynajem-autokaru-rybnik">Wynajem autokaru Rybnik</a></li>
+        <li><a href="wynajem-autokaru-gliwice">Wynajem autokaru Gliwice</a></li>
+        <li><a href="wynajem-autokaru-zory">Wynajem autokaru Żory</a></li>
       </ul>
     </div>
     <div>
-      <h4>Kontakt</h4>
+      <h3>Kontakt</h3>
       <ul>
         <li><a href="tel:+48531270001">531 270 001</a></li>
         <li><a href="https://wa.me/48531270001" target="_blank" rel="noopener">WhatsApp</a></li>
@@ -172,7 +175,7 @@
     </div>
     <div class="legal">
       <span>© <span id="year">2026</span> Mario Autokary. Wszelkie prawa zastrzeżone.<br>Mariusz Kleczka Ośrodek Szkolenia Kierowców „MARIO” Transport Pasażerski i Lądowy, NIP&nbsp;6261422832, REGON&nbsp;240732065.<br>Mamy licencję na międzynarodowy przewóz osób.</span>
-      <span class="legal-links"><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="#" id="cookieSettings">Ustawienia cookies</a></span>
+      <span class="legal-links"><a href="polityka-prywatnosci">Polityka prywatności</a><a href="#" id="cookieSettings">Ustawienia cookies</a></span>
     </div>
   </div>
 </footer>

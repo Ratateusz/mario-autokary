@@ -36,44 +36,51 @@ const CONFIG = {
     'Split (HR)': 1100, 'Makarska (HR)': 1160, 'Dubrownik (HR)': 1330, 'Budva (ME)': 1420
   },
 
-  // Baza wiedzy asystenta czatu: słowa kluczowe → odpowiedź (bez kwot – ceny tylko w ofercie)
+  // Baza wiedzy asystenta czatu: słowa kluczowe → odpowiedź (bez kwot – ceny tylko w ofercie).
+  // Słowo pasuje od początku wyrazu („wesel” → wesele, weselny), a do 3 liter tylko w całości (wc, vat).
+  // Polskie znaki i wielkość liter nie mają znaczenia. Wygrywa wpis z dłuższymi trafieniami.
   wiedza: [
-    // Licencja musi być pierwsza: w słowie „licencja” jest „cen”, więc inaczej odpowiadałby wpis o cenie
     { k: ['licencj', 'uprawnien', 'legaln', 'nazwa firmy', 'dane firmy', 'regon'],
       o: 'Tak, mamy licencję na międzynarodowy przewóz osób. Dane firmy (pełna nazwa, NIP, REGON) są na dole każdej strony.' },
-    { k: ['cen', 'koszt', 'ile kosztuje', 'drogo', 'wycen', 'cennik', 'stawk', 'tanio', 'tani'],
+    { k: ['cena', 'ceny', 'cenę', 'cenie', 'cenow', 'cennik', 'koszt', 'ile kosztuje', 'drogo', 'wycen', 'stawk', 'tani'],
       o: 'Każdy przejazd wyceniamy indywidualnie i bezpłatnie – cena zależy od trasy, czasu wynajmu, wielkości pojazdu i terminu. <a href="#zapytanie" data-close-chat>Wyślij zapytanie</a> albo zadzwoń: <a href="tel:+48531270001">531 270 001</a>. <a href="#wycena" data-close-chat>Od czego zależy cena?</a>' },
-    { k: ['ile osób', 'ile osob', 'ilu osób', 'taksówk', 'taksowk', 'taxi', 'uber', 'bolt', 'mała grup', 'kilka osób', 'duża grup', 'ile miejsc'],
+    { k: ['ile osób', 'ilu osób', 'osób', 'taksówk', 'taxi', 'uber', 'bolt', 'mała grup', 'kilka osób', 'duża grup', 'ile miejsc'],
       o: 'Zabierzemy każdą grupę, która nie mieści się w taksówce. Bus ma 9–19 miejsc, midi 20–35, autokar 36–63, a przy większej grupie podstawiamy kilka pojazdów. Ile osób jedzie? Zadzwoń: <a href="tel:+48531270001">531 270 001</a> albo <a href="#zapytanie" data-close-chat>wyślij zapytanie</a>.' },
     { k: ['pracown', 'do pracy', 'rekrut', 'agencj', 'brygad', 'kontrakt'],
-      o: 'Wozimy grupy pracowników do pracy za granicę, np. do Niemiec i Holandii, na zlecenie firm i agencji, które rekrutują w Polsce. Podaj liczbę osób, miejsca zbiórki, adres docelowy i datę. <a href="przewoz-pracownikow-za-granice.html">Przewóz pracowników za granicę</a>. Nie sprzedajemy pojedynczych biletów.' },
-    { k: ['wliczon', 'opłat', 'winiet', 'autostrad', 'parking'],
+      o: 'Wozimy grupy pracowników do pracy za granicę, np. do Niemiec i Holandii, na zlecenie firm i agencji, które rekrutują w Polsce. Podaj liczbę osób, miejsca zbiórki, adres docelowy i datę. <a href="przewoz-pracownikow-za-granice">Przewóz pracowników za granicę</a>. Nie sprzedajemy pojedynczych biletów.' },
+    { k: ['wliczon', 'w cenie', 'opłat', 'winiet', 'autostrad', 'parking'],
       o: 'Oferta obejmuje przejazd, pracę kierowcy, paliwo, ubezpieczenie i krajowy e-TOLL. Autostrady koncesyjne (np. A4 Katowice–Kraków), winiety za granicą, parkingi i nocleg kierowcy przy wyjazdach wielodniowych podajemy w ofercie osobno.' },
     { k: ['rezerw', 'termin', 'wolny', 'dostępn', 'zarezerw', 'wolne'],
       o: 'Dostępność sprawdzamy dla każdego zapytania. Wyślij <a href="#zapytanie" data-close-chat>formularz</a> z datą i liczbą osób – dostaniesz numer zgłoszenia i odpowiedź z ofertą.' },
-    { k: ['zaliczk', 'płatno', 'przelew', 'faktur', 'vat', 'nip', 'netto', 'brutto'],
+    { k: ['zaliczk', 'płatno', 'zapłac', 'płac', 'przelew', 'faktur', 'vat', 'nip', 'netto', 'brutto'],
       o: 'Dane do faktury (nazwa, NIP, adres) wpisz w polu „Uwagi” w formularzu. Warunki płatności podajemy w ofercie; firmom podajemy cenę netto i brutto.' },
-    { k: ['szkoł', 'szkol', 'dzieci', 'klas', 'kontrol', 'policj', 'itd', 'witd', 'kolon', 'zielon'],
-      o: 'Przewozimy wycieczki szkolne. Przed wyjazdem możesz zgłosić bezpłatną kontrolę autokaru na Policji lub w ITD. Zobacz <a href="wycieczki-szkolne-autokarem.html">informacje i listę kontrolną dla szkół</a>.' },
+    { k: ['szkoł', 'szkol', 'dzieci', 'klas', 'kontrol', 'policj', 'inspekcj', 'witd', 'kolon', 'zielon'],
+      o: 'Przewozimy wycieczki szkolne. Przed wyjazdem możesz zgłosić bezpłatną kontrolę autokaru na Policji lub w ITD. Zobacz <a href="wycieczki-szkolne-autokarem">informacje i listę kontrolną dla szkół</a>.' },
     { k: ['kierowc', 'godzin', 'czas pracy', 'przerw', 'drugi kierowca', 'nocleg'],
       o: 'Kierowca może prowadzić do 9 h dziennie i robi 45 min przerwy po 4,5 h jazdy. Przy dłuższych trasach potrzebny jest drugi kierowca lub nocleg – uwzględniamy to w ofercie.' },
-    { k: ['wc', 'toalet', 'wifi', 'wi-fi', 'klimatyz', 'usb', 'wyposaż', 'bagaż', 'dvd', 'telewiz'],
+    { k: ['wc', 'toalet', 'wifi', 'wi-fi', 'klimatyz', 'usb', 'wyposaż', 'dvd', 'telewiz'],
       o: 'Wszystkie pojazdy mają klimatyzację i pasy. Toaletę, WiFi, USB i audio-video ma część autokarów. Napisz w zapytaniu, czego potrzebujesz, a potwierdzimy to w ofercie.' },
     { k: ['euro 6', 'euro6', 'euro vi', 'spalin', 'emisj', 'ekolog'],
       o: 'Tak, nasze autokary spełniają normę spalin EURO 6. Jeśli jedziecie do miasta ze strefą czystego transportu, napisz to w zapytaniu.' },
-    { k: ['jaki pojazd', 'jaki autokar', 'jakim autokar', 'zdjęci', 'scania', 'mercedes', 'tourismo', 'irizar', 'marka', 'partner', 'podwykonaw', 'flota', 'bus 9', 'minibus'],
+    { k: ['bagaż', 'waliz', 'plecak'],
+      o: 'Podaj w zapytaniu liczbę walizek albo zaznacz „Duży bagaż” w szczegółach <a href="#zapytanie" data-close-chat>formularza</a>, a dobierzemy odpowiedni pojazd.' },
+    { k: ['przystan', 'po drodze', 'postój'],
+      o: 'Tak, możemy zabrać grupę z kilku miejsc. Zaznacz „Kilka przystanków” w szczegółach <a href="#zapytanie" data-close-chat>formularza</a> i wpisz miejscowości w uwagach.' },
+    { k: ['jaki pojazd', 'klasa pojazd', 'klasa autokar', 'jaki autokar', 'jakim autokar', 'zdjęci', 'scania', 'mercedes', 'tourismo', 'irizar', 'marka', 'partner', 'podwykonaw', 'flota', 'bus 9', 'minibus'],
       o: 'Jeździmy własnymi autokarami (m.in. Scania Irizar i6s, Mercedes-Benz Tourismo) i pojazdami zaufanych przewoźników w tym samym standardzie – podstawimy bus, midi albo kilka autokarów naraz. W ofercie podajemy klasę i wyposażenie pojazdu, a na życzenie zdjęcia. <a href="#nasze-autokary" data-close-chat>Zobacz nasze autokary</a>.' },
-    { k: ['zagranic', 'za granic', 'niemc', 'niemie', 'holand', 'holend', 'niderland', 'czech', 'austri', 'włoch', 'europ', 'chorwac', 'bałkan', 'czarnog', 'adriaty', 'słowac', 'węgr', 'francj', 'hiszpan'],
+    { k: ['zagranic', 'za granic', 'niemc', 'niemie', 'holand', 'holend', 'niderland', 'czech', 'austri', 'włoch', 'włosz', 'europ', 'chorwac', 'bałkan', 'czarnog', 'adriaty', 'słowac', 'węgr', 'francj', 'hiszpan'],
       o: 'Tak, jeździmy po całej Europie – także do Chorwacji i na Bałkany. W formularzu zaznacz „Wycieczka za granicę” i wpisz cel – w ofercie podamy też winiety i opłaty drogowe na trasie.' },
     { k: ['lotnisk', 'pyrzowic', 'balic', 'transfer'],
       o: 'Robimy transfery na lotniska Katowice-Pyrzowice i Kraków-Balice. Dla małych grup najlepszy będzie bus 9–19 miejsc. W zapytaniu podaj godzinę lotu i liczbę walizek.' },
     { k: ['wesel', 'ślub', 'komuni', 'pielgrzym', 'koncert', 'mecz', 'event', 'imprez', 'urodzin', 'kawaler', 'panień'],
       o: 'Wozimy gości weselnych, grupy na koncerty, mecze, eventy i imprezy oraz pielgrzymki. Podaj w formularzu godziny kursów i liczbę osób – przygotujemy ofertę.' },
+    { k: ['dowóz', 'dowozy', 'na zmian', 'zakład'],
+      o: 'Organizujemy stałe dowozy pracowników na zmiany: ustalamy rozkład, przystanki i wielkość pojazdu. Szczegóły: <a href="wyjazdy-firmowe">wyjazdy firmowe i dowozy</a>.' },
     { k: ['gdzie', 'adres', 'baza', 'skąd', 'bełk', 'dojazd'],
       o: 'Nasza baza: ul. Dworcowa 10, 44-237 Bełk (koło Rybnika i Czerwionki-Leszczyn). Podstawiamy pojazd pod wskazany adres.' },
     { k: ['kierowca do', 'zatrudn', 'kat. d', 'kategori', 'szukam pracy', 'praca dla', 'oferta pracy', 'oferty pracy'],
       o: 'Szukamy kierowców kat. D do współpracy. Napisz na <a href="mailto:' + 'mariusz.osk@gmail.com' + '">mariusz.osk@gmail.com</a> z tematem „Kierowca”.' },
-    { k: ['anul', 'rezygn', 'odwoł', 'zmian'],
+    { k: ['anul', 'anulowa', 'rezygn', 'zrezygnow', 'odwoł', 'odwołać', 'zmienić', 'zmiana termin', 'zmianę termin', 'przełoż'],
       o: 'Zmiany terminu i rezygnację ustalamy indywidualnie – warunki są opisane w ofercie. Napisz z numerem zgłoszenia, a odezwiemy się.' }
   ]
 };
@@ -122,7 +129,7 @@ $('#quickForm')?.addEventListener('submit', e => {
   e.preventDefault();
   const v = id => $('#' + id).value.trim();
   fillForm({ pax: v('qPax'), from: v('qFrom'), dest: v('qTo'), date: v('qDate') });
-  $('#zapytanie').scrollIntoView({ behavior: smooth() });
+  $('#inqForm').scrollIntoView({ behavior: smooth() }); // od razu do pól, a nie do nagłówka sekcji
   setTimeout(() => $('#inqForm input[name=rodzaj]')?.focus({ preventScroll: true }), 400);
   track('quick_form_used');
 });
@@ -138,6 +145,9 @@ if ('IntersectionObserver' in window) {
     if (i.isIntersecting) { i.target.classList.remove('wait'); io.unobserve(i.target); }
   }), { rootMargin: '0px 0px -15% 0px' });
   $$('.veh, .route').forEach(x => { x.classList.add('wait'); io.observe(x); });
+  // Na telefonie dymek czatu znika, gdy na środku ekranu jest formularz (zasłaniałby pola)
+  const form = $('#inqForm');
+  if (form) new IntersectionObserver(items => document.body.classList.toggle('in-form', items[items.length - 1].isIntersecting), { rootMargin: '-45% 0px -25% 0px' }).observe(form);
 }
 
 /* ---------- Wysyłka zgłoszeń ---------- */
@@ -188,8 +198,11 @@ async function sendLead({ f, st, btn, subject, data, ref, method, okText }) {
 (() => {
   const f = $('#inqForm'), st = $('#fStatus'), tel = $('#fPhone'), mail = $('#fEmail');
   if (!f) return;
-  const today = new Date().toISOString().slice(0, 10);
-  $('#fDate').min = today; $('#fBack').min = today;
+  const d = new Date(), p2 = n => String(n).padStart(2, '0');
+  const today = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`; // czas lokalny, nie UTC
+  const dep = $('#fDate'), back = $('#fBack');
+  const syncBack = () => { back.min = dep.value > today ? dep.value : today; }; // powrót nie wcześniej niż wyjazd
+  dep.min = today; syncBack(); dep.addEventListener('change', syncBack);
   if ($('#qDate')) $('#qDate').min = today;
   if (!CONFIG.whatsapp) $$('[data-via=whatsapp], a[href*="wa.me/"]').forEach(x => x.remove());
   [tel, mail].forEach(i => i.addEventListener('input', () => tel.setCustomValidity('')));
@@ -198,8 +211,11 @@ async function sendLead({ f, st, btn, subject, data, ref, method, okText }) {
     e.preventDefault();
     st.className = 'form-status';
     const via = e.submitter?.dataset.via || 'email', btn = e.submitter || $('button[type=submit]', f);
-    // Wystarczy telefon albo e-mail
-    tel.setCustomValidity(tel.value.trim() || mail.value.trim() ? '' : 'Podaj telefon lub e-mail – wystarczy jedno.');
+    syncBack();
+    // Wystarczy telefon albo e-mail, ale wpisany numer musi być pełny
+    const nr = tel.value.trim();
+    tel.setCustomValidity(!nr && !mail.value.trim() ? 'Podaj telefon lub e-mail – wystarczy jedno.'
+      : nr && nr.replace(/\D/g, '').length < 9 ? 'Ten numer jest za krótki – podaj co najmniej 9 cyfr.' : '');
     if (!f.checkValidity()) { f.reportValidity(); return; }
     if (f.botcheck.value) return; // spam
 
@@ -229,14 +245,16 @@ async function sendLead({ f, st, btn, subject, data, ref, method, okText }) {
       // (WhatsApp wstawia ją sam; dla pewności kopiujemy ją też do schowka).
       const text = leadText(data, ref), wa = via === 'whatsapp' && CONFIG.whatsapp;
       const name = wa ? 'WhatsAppa' : 'Messengera';
-      let copied = false;
-      try { await navigator.clipboard.writeText(text); copied = true; } catch (err) { /* brak dostępu do schowka */ }
-      window.open(wa ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`
-        : `https://m.me/${CONFIG.messenger}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      const url = (wa ? `https://wa.me/${CONFIG.whatsapp}` : `https://m.me/${CONFIG.messenger}`) + `?text=${encodeURIComponent(text)}`;
+      // Okno otwieramy od razu po kliknięciu (bez czekania na schowek), bo inaczej Safari na iPhonie je blokuje
+      const copy = navigator.clipboard ? navigator.clipboard.writeText(text).then(() => true, () => false) : false;
+      window.open(url, '_blank', 'noopener');
+      const copied = await copy;
       st.className = 'form-status ok';
-      st.innerHTML = `<strong>Otworzyliśmy ${name}.</strong><br>${copied
+      st.innerHTML = `<strong>Otworzyliśmy ${name}.</strong> Nic się nie otworzyło? <a href="${url}" target="_blank" rel="noopener">Kliknij tutaj</a>.<br>${copied
         ? 'Treść zgłoszenia jest też w schowku. Jeśli nie pojawiła się w oknie czatu, wklej ją (Ctrl+V, na telefonie: przytrzymaj palec i „Wklej”) i kliknij „Wyślij”.'
-        : 'Jeśli treść nie pojawiła się w oknie czatu, skopiuj ją poniżej, wklej i kliknij „Wyślij”.'}<br>Numer zgłoszenia: <strong>${ref}</strong>.<textarea readonly class="lead-copy">${text.replace(/</g, '&lt;')}</textarea>`;
+        : 'Jeśli treść nie pojawiła się w oknie czatu, skopiuj ją poniżej, wklej i kliknij „Wyślij”.'}<br>Numer zgłoszenia: <strong>${ref}</strong>.<textarea readonly class="lead-copy" aria-label="Treść zgłoszenia"></textarea>`;
+      $('.lead-copy', st).value = text;
       track('generate_lead', { method: wa ? 'whatsapp' : 'messenger' });
       return;
     }
@@ -253,7 +271,10 @@ $('#loadMap')?.addEventListener('click', () => {
 (() => {
   const box = $('#chat'), body = $('#chatBody'), form = $('#chatForm'), input = $('#chatText');
   if (!box) return;
-  let started = false;
+  let started = false, opener = null;
+  const plain = s => s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const wiedza = CONFIG.wiedza.map(w => ({ o: w.o, temat: w.k[0], k: [...new Set(w.k.map(plain))].map(k =>
+    ({ len: k.length, re: new RegExp('(?:^|[^a-z0-9])' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (k.length <= 3 ? '(?![a-z0-9])' : '')) })) }));
   const hasTawk = CONFIG.tawkPropertyId && CONFIG.tawkWidgetId;
 
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -292,34 +313,42 @@ $('#loadMap')?.addEventListener('click', () => {
   ]);
 
   function answer(text) {
-    const t = text.toLowerCase();
-    if (/człowiek|konsultant|zadzwo|telefon|kontakt|rozmow/.test(t)) return human();
-    const hit = CONFIG.wiedza
-      .map(w => ({ w, score: w.k.filter(k => t.includes(k)).length }))
+    const t = plain(text);
+    if (/czlowiek|konsultant|zadzwo|telefon|kontakt|rozmow|rozmaw/.test(t)) return human();
+    const hit = wiedza
+      .map(w => ({ w, score: w.k.reduce((n, k) => n + (k.re.test(t) ? k.len : 0), 0) }))
       .filter(x => x.score > 0).sort((a, b) => b.score - a.score)[0];
     if (hit) { add(hit.w.o); setTimeout(() => quick([['Mam inne pytanie', () => add('Śmiało, napisz poniżej.')], ['Rozmowa z człowiekiem', human]]), 250); }
+    else if (/dziekuj|dzieki/.test(t)) add('Proszę bardzo! Jeśli coś jeszcze będzie potrzebne, napisz albo zadzwoń.');
+    else if (/^\W*(dzien dobry|dobry wieczor|czesc|witam|witajcie|hej|halo)/.test(t)) add('Dzień dobry! O co chcesz zapytać? Mogę opowiedzieć o wycenie, terminach, pojazdach i trasach.');
     else { add('Nie znam jeszcze odpowiedzi na to pytanie. Przekażę je do biura:'); human(); }
-    track('chat_question', { q: t.slice(0, 80) });
+    // Do statystyk idzie tylko temat, nigdy treść pytania (ktoś może wpisać nazwisko albo telefon)
+    track('chat_question', { temat: hit ? hit.w.temat : 'bez odpowiedzi' });
   }
 
-  function open() {
-    box.classList.add('open');
+  const fab = $('.chat-fab');
+  const expanded = v => fab?.setAttribute('aria-expanded', v);
+  function open(from) {
+    opener = from;
+    box.classList.add('open'); expanded(true);
     if (!started) {
       started = true;
       add(`Dzień dobry! Jestem asystentem ${CONFIG.firma}. Odpowiem od razu na najczęstsze pytania, a w innych sprawach połączę Cię z biurem.`);
       menu();
     }
-    setTimeout(() => input.focus(), 50);
+    // Na telefonie nie ustawiamy kursora w polu, bo klawiatura od razu zasłoniłaby gotowe pytania
+    setTimeout(() => (matchMedia('(hover: hover)').matches ? input : box).focus({ preventScroll: true }), 50);
   }
-  const close = () => box.classList.remove('open');
+  const close = () => { box.classList.remove('open'); expanded(false); };
+  const closeAndReturn = () => { if (!box.classList.contains('open')) return; close(); opener?.focus({ preventScroll: true }); };
 
   document.addEventListener('click', e => {
-    const o = e.target.closest('[data-open-chat]'); if (o) { e.preventDefault(); open(); return; }
+    const o = e.target.closest('[data-open-chat]'); if (o) { e.preventDefault(); if (o === fab && box.classList.contains('open')) close(); else open(o); return; }
     if (e.target.closest('[data-close-chat]')) close();
     if (e.target.closest('[data-tawk]')) { e.preventDefault(); close(); window.Tawk_API?.maximize?.(); }
   });
-  $('#chatClose').addEventListener('click', close);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  $('#chatClose').addEventListener('click', closeAndReturn);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAndReturn(); });
   form.addEventListener('submit', e => {
     e.preventDefault();
     const t = input.value.trim(); if (!t) return;
