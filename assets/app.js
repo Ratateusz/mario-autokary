@@ -178,7 +178,8 @@ async function sendLead({ f, st, btn, subject, data, ref, method, okText }) {
   try {
     const res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: CONFIG.web3formsKey, subject, from_name: 'marioautokary.pl', replyto: data.email || '', numer: ref, ...data })
+      body: JSON.stringify({ access_key: CONFIG.web3formsKey, subject, from_name: 'marioautokary.pl', numer: ref,
+        ...Object.fromEntries(Object.entries(data).filter(([, v]) => v)) }) // puste pola pomijamy; „Odpowiedz” w poczcie trafia na e-mail klienta (pole email)
     });
     const j = await res.json();
     if (!j.success) throw new Error(j.message);
